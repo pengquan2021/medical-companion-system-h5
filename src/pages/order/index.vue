@@ -39,9 +39,11 @@
 <script setup>
 import { ref, onMounted, getCurrentInstance } from "vue";
 import Counter from "../../components/counter.vue";
+import { useRouter } from "vue-router";
 
 //获取到当前实例
 const { proxy } = getCurrentInstance();
+const router = useRouter();
 
 const active = ref("");
 //点击tab切换
@@ -71,7 +73,9 @@ const getOrderList = async (state) => {
 };
 
 //跳转订单详情
-const toDetail = (item) => {};
+const toDetail = (item) => {
+  router.push(`/detail?oid=${item.out_trade_no}`);
+};
 </script>
 
 <style lang="less" scoped>
